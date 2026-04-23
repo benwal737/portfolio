@@ -69,7 +69,7 @@ export default function Carousel({
               src={item.src}
               alt={item.alt}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes={`${baseWidth}px`}
               priority={index === 0}
             />
