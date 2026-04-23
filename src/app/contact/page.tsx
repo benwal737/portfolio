@@ -48,10 +48,12 @@ export default function Contact() {
             <CheckCircle className="w-8 h-8" />
           </div>
           <h2 className="text-[28px] font-bold mb-3 tracking-[-0.03em]">
-            Message sent.
+            Almost there!
           </h2>
           <p className="text-muted-foreground text-sm mb-6 leading-[1.7]">
-            Your email client should have opened. If not, reach me at{" "}
+            Your email client should have opened with the message ready to send.
+            <br />
+            If it didn&apos;t open, you can reach me directly at{" "}
             <a
               href="mailto:benlwalderman@gmail.com"
               className="text-primary hover:underline"

@@ -153,7 +153,7 @@ export default function Projects() {
                 {/* Collapsed Row */}
                 <div
                   onClick={() => setExpanded(isOpen ? null : index)}
-                  className="grid grid-cols-[60px_1fr_auto] gap-6 items-start cursor-pointer"
+                  className="group grid grid-cols-[60px_1fr_auto] gap-6 items-start cursor-pointer"
                 >
                   {/* Number */}
                   <div className="text-[11px] text-muted-foreground tracking-[0.1em] pt-1">
@@ -164,7 +164,7 @@ export default function Projects() {
                   <div>
                     <div className="flex flex-wrap items-baseline gap-3 mb-1.5">
                       <h2
-                        className="font-bold tracking-[-0.03em]"
+                        className="font-bold tracking-[-0.03em] group-hover:text-primary transition-colors"
                         style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
                       >
                         {project.title}
@@ -201,7 +201,7 @@ export default function Projects() {
                       {project.category}
                     </span>
                     <span
-                      className={`text-lg text-muted-foreground leading-none transition-transform duration-200 ${
+                      className={`text-xl text-muted-foreground leading-none transition-all duration-200 group-hover:text-primary ${
                         isOpen ? "rotate-45" : ""
                       }`}
                     >
