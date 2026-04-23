@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ben Walderman | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg: oklch(0.975 0.006 85);
+    --fg: oklch(0.13 0.015 260);
+    --muted: oklch(0.52 0.018 264);
+    --muted-bg: oklch(0.93 0.007 85);
+    --border: oklch(0.87 0.008 85);
+    --accent: oklch(0.67 0.137 48);
+    --accent-light: oklch(0.94 0.04 85);
+    --card: oklch(0.99 0.003 85);
+    --font: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
+    --bg: oklch(0.14 0.008 260);
+    --fg: oklch(0.88 0.005 85);
+    --muted: oklch(0.58 0.012 264);
+    --muted-bg: oklch(0.19 0.008 260);
+    --border: oklch(0.25 0.008 260);
+    --accent: oklch(0.72 0.137 49);
+    --accent-light: oklch(0.22 0.04 48);
+    --card: oklch(0.17 0.008 260);
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--fg);
+    transition: background 0.3s, color 0.3s;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ─── ICONS (inline SVG) ──────────────────────────────────────────────────────
+const IconGithub = ({size=18}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+  </svg>
+);
+
+const IconLinkedin = ({size=18}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+  </svg>
+);
+
+const IconMail = ({size=18}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="4" width="20" height="16" rx="2"/>
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+  </svg>
+);
+
+const IconExternal = ({size=16}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+    <polyline points="15,3 21,3 21,9"/>
+    <line x1="10" y1="14" x2="21" y2="3"/>
+  </svg>
+);
+
+const IconMoon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+  </svg>
+);
+
+const IconSun = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="5"/>
+    <line x1="12" y1="1" x2="12" y2="3"/>
+    <line x1="12" y1="21" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+  </svg>
+);
+
+const IconSend = ({size=16}) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="22" y1="2" x2="11" y2="13"/>
+    <polygon points="22,2 15,22 11,13 2,9"/>
+  </svg>
+);
+
+const IconCheck = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+);
+
+// ─── CAROUSEL ────────────────────────────────────────────────────────────────
+function Carousel({ images }) {
+  const [idx, setIdx] = useState(0);
+  const total = images.length;
+  const prev = () => setIdx(i => (i - 1 + total) % total);
+  const next = () => setIdx(i => (i + 1) % total);
+
+  return (
+    <div style={{position:'relative', borderRadius:8, overflow:'hidden', background:'var(--muted-bg)', border:'1px solid var(--border)'}}>
+      <img
+        src={images[idx].src}
+        alt={images[idx].alt}
+        style={{width:'100%', display:'block', aspectRatio:'16/10', objectFit:'cover', transition:'opacity 0.25s'}}
+      />
+      {total > 1 && (
+        <>
+          <button onClick={prev} style={{...carouselBtn, left:10}}>‹</button>
+          <button onClick={next} style={{...carouselBtn, right:10}}>›</button>
+          <div style={{position:'absolute', bottom:10, left:'50%', transform:'translateX(-50%)', display:'flex', gap:5}}>
+            {images.map((_,i) => (
+              <div key={i} onClick={() => setIdx(i)} style={{
+                width: i===idx ? 18 : 6, height:6, borderRadius:3,
+                background: i===idx ? 'var(--accent)' : 'rgba(255,255,255,0.5)',
+                cursor:'pointer', transition:'width 0.2s, background 0.2s'
+              }}/>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const carouselBtn = {
+  position:'absolute', top:'50%', transform:'translateY(-50%)',
+  background:'rgba(0,0,0,0.45)', color:'#fff', border:'none',
+  borderRadius:4, width:32, height:32, fontSize:20, cursor:'pointer',
+  display:'flex', alignItems:'center', justifyContent:'center',
+  backdropFilter:'blur(4px)', lineHeight:1
+};
+
+// ─── PROJECTS DATA ───────────────────────────────────────────────────────────
+const PROJECTS = [
+  {
+    num: '01',
+    title: 'SlugTrail',
+    subtitle: 'Parking Solutions Platform',
+    period: 'Apr – Jun 2025',
+    category: 'Full Stack',
+    award: '🏆 1st place, UCSC capstone',
+    description: 'Microservices-based parking management system with 9 GraphQL services, each with dedicated PostgreSQL databases. Includes role-specific applications for drivers, enforcement officers, and administrators.',
+    bullets: [
+      'Permit management and vehicle registration',
+      'Automated license plate recognition (OCR)',
+      'Ticket processing and Stripe payments',
+      'Zone-based pricing management',
+      '9 GraphQL microservices with dedicated PostgreSQL DBs',
+      'CI/CD pipelines with Docker and GitLab',
+      'Deployed to Oracle Cloud with nginx, 99% test coverage',
+    ],
+    images: [
+      {src:'images/landing.png', alt:'Landing'},
+      {src:'images/admin.png', alt:'Admin'},
+      {src:'images/action.png', alt:'Action'},
+      {src:'images/assistant.png', alt:'Assistant'},
+    ],
+    tech: ['TypeScript','Node.js','PostgreSQL','GraphQL','Docker','Oracle Cloud','Next.js','React','Stripe'],
+    demo: 'https://slugtrail.link',
+    github: null,
+  },
+  {
+    num: '02',
+    title: 'Rep Radar',
+    subtitle: 'Workout Tracking Platform',
+    period: '',
+    category: 'Web App',
+    award: null,
+    description: 'Fitness tracking app with customizable workout templates, live set logging, and progress analytics.',
+    bullets: [
+      'Live workout sessions with on-the-fly weight/rep adjustments',
+      'Smart rest timer with haptic feedback and quick presets',
+      'Reusable workout templates with exercise blocks',
+      'Progress dashboard with streaks and workout history',
+      'PostgreSQL database with Prisma ORM',
+      'Clerk authentication with webhook-based user onboarding',
+    ],
+    images: [
+      {src:'images/rep-radar-landing.png', alt:'Landing'},
+      {src:'images/rep-radar-workout.png', alt:'Workout'},
+      {src:'images/rep-radar-progress.png', alt:'Progress'},
+    ],
+    tech: ['TypeScript','PostgreSQL','Clerk','Next.js','React','Tailwind CSS'],
+    demo: 'https://rep-radar-jet.vercel.app/',
+    github: 'https://github.com/benwal737/rep-radar',
+  },
+  {
+    num: '03',
+    title: 'Werewolf',
+    subtitle: 'Multiplayer Web Game',
+    period: 'Jun – Aug 2025',
+    category: 'Web App',
+    award: null,
+    description: 'Browser-based social deduction game with real-time multiplayer gameplay and role-driven mechanics.',
+    bullets: [
+      'Real-time multiplayer with synchronized game state',
+      'Dynamic UI that adapts to player roles and game phases',
+      'Live game chat and player actions',
+      'Socket.IO WebSocket backend managing 20+ concurrent connections',
+      'Real-time state synchronization across all players',
+    ],
+    images: [
+      {src:'images/werewolf-home.png', alt:'Home'},
+      {src:'images/lobby.png', alt:'Lobby'},
+    ],
+    tech: ['TypeScript','Node.js','Socket.IO','Next.js','React','Tailwind CSS'],
+    demo: 'https://playwerewolf.online',
+    github: 'https://github.com/benwal737/werewolf',
+  },
+];
+
+const TECH = [
+  'TypeScript','Node.js','PostgreSQL','Docker','GraphQL','React','Next.js','Git'
+];
+
+// ─── SHARED STYLES ───────────────────────────────────────────────────────────
+const s = {
+  container: { maxWidth:1200, margin:'0 auto', padding:'0 32px' },
+  tag: {
+    display:'inline-block', fontSize:11, fontFamily:'inherit',
+    padding:'3px 10px', border:'1px solid var(--border)',
+    borderRadius:99, color:'var(--muted)', letterSpacing:'0.04em',
+    whiteSpace:'nowrap'
+  },
+  btn: (variant='solid') => ({
+    display:'inline-flex', alignItems:'center', gap:7, padding:'9px 20px',
+    fontSize:12, fontFamily:'inherit', fontWeight:500, letterSpacing:'0.05em',
+    borderRadius:6, cursor:'pointer', textDecoration:'none', border:'none',
+    transition:'all 0.15s',
+    ...(variant === 'solid' ? {
+      background:'var(--accent)', color:'#fff',
+    } : {
+      background:'transparent', color:'var(--fg)',
+      border:'1px solid var(--border)',
+    })
+  }),
+};
+
+// ─── HEADER ──────────────────────────────────────────────────────────────────
+function Header({ page, setPage, dark, toggleDark }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header style={{
+      position:'fixed', top:0, left:0, right:0, zIndex:100,
+      background:'var(--bg)', borderBottom:'1px solid var(--border)',
+      transition:'background 0.3s',
+    }}>
+      <div style={{...s.container, height:56, display:'flex', alignItems:'center', justifyContent:'space-between'}}>
+        {/* Logo */}
+        <button onClick={() => setPage('home')} style={{
+          background:'none', border:'none', cursor:'pointer',
+          fontFamily:'inherit', fontWeight:700, fontSize:15,
+          color:'var(--fg)', letterSpacing:'-0.02em', padding:0
+        }}>
+          Ben Walderman<span style={{color:'var(--accent)'}}>.</span>
+        </button>
+
+        {/* Nav desktop */}
+        <nav style={{display:'flex', gap:4, alignItems:'center'}}>
+          {['home','projects','contact'].map(p => (
+            <button key={p} onClick={() => setPage(p)} style={{
+              background:'none', border:'none', cursor:'pointer',
+              fontFamily:'inherit', fontSize:12, fontWeight:500,
+              color: page===p ? 'var(--fg)' : 'var(--muted)',
+              padding:'6px 12px', letterSpacing:'0.06em', textTransform:'uppercase',
+              borderRadius:4, transition:'color 0.15s',
+              textDecoration: page===p ? 'underline' : 'none',
+              textUnderlineOffset:4,
+            }}>{p}</button>
+          ))}
+          <button onClick={toggleDark} style={{
+            background:'none', border:'1px solid var(--border)',
+            color:'var(--muted)', cursor:'pointer', padding:'6px 8px',
+            borderRadius:6, display:'flex', alignItems:'center',
+            marginLeft:8, transition:'border-color 0.15s, color 0.15s'
+          }}>
+            {dark ? <IconSun/> : <IconMoon/>}
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+// ─── HOME PAGE ───────────────────────────────────────────────────────────────
+function HomePage({ setPage }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 80); return () => clearTimeout(t); }, []);
+
+  return (
+    <div style={{minHeight:'100vh', paddingTop:56, display:'flex', flexDirection:'column'}}>
+      {/* Hero */}
+      <div style={{
+        flex:1, display:'flex', flexDirection:'column', justifyContent:'center',
+        padding:'72px 32px 48px',
+        maxWidth:1200, margin:'0 auto', width:'100%',
+        opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateY(16px)',
+        transition:'opacity 0.6s ease, transform 0.6s ease',
+      }}>
+        {/* Overline */}
+        <div style={{fontSize:11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--accent)', marginBottom:28, fontWeight:500}}>
+          Software Engineer
+        </div>
+
+        {/* Name */}
+        <h1 style={{
+          fontSize:'clamp(52px, 10vw, 120px)',
+          fontWeight:700, lineHeight:0.92, letterSpacing:'-0.04em',
+          marginBottom:36, color:'var(--fg)'
+        }}>
+          Ben<br/>
+          <span style={{color:'var(--accent)'}}>Wald</span>erman<span style={{color:'var(--accent)'}}>.</span>
+        </h1>
+
+        {/* Tagline */}
+        <p style={{
+          fontSize:'clamp(14px, 2vw, 18px)', color:'var(--muted)',
+          maxWidth:520, lineHeight:1.65, marginBottom:44,
+          fontWeight:300, fontStyle:'italic'
+        }}>
+          Building scalable backend systems and full-stack applications.
+        </p>
+
+        {/* CTA Row */}
+        <div style={{display:'flex', flexWrap:'wrap', gap:12, marginBottom:56, alignItems:'center'}}>
+          <button onClick={() => setPage('projects')} style={s.btn('solid')}>
+            View my work →
+          </button>
+          <button onClick={() => setPage('contact')} style={s.btn('outline')}>
+            Get in touch
+          </button>
+          <div style={{display:'flex', gap:8, marginLeft:8}}>
+            {[
+              {href:'mailto:benlwalderman@gmail.com', icon:<IconMail size={16}/>, label:'Email'},
+              {href:'https://linkedin.com/in/benwalderman', icon:<IconLinkedin size={16}/>, label:'LinkedIn'},
+              {href:'https://github.com/benwal737', icon:<IconGithub size={16}/>, label:'GitHub'},
+            ].map(({href,icon,label}) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" title={label} style={{
+                display:'flex', alignItems:'center', justifyContent:'center',
+                width:36, height:36, border:'1px solid var(--border)',
+                borderRadius:6, color:'var(--muted)', textDecoration:'none',
+                transition:'color 0.15s, border-color 0.15s',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.color='var(--fg)'; e.currentTarget.style.borderColor='var(--fg)'; }}
+              onMouseLeave={e => { e.currentTarget.style.color='var(--muted)'; e.currentTarget.style.borderColor='var(--border)'; }}
+              >{icon}</a>
+            ))}
+          </div>
+        </div>
+
+        {/* Divider */}
+        <div style={{borderTop:'1px solid var(--border)', paddingTop:32}}>
+          <div style={{fontSize:10, letterSpacing:'0.16em', textTransform:'uppercase', color:'var(--muted)', marginBottom:16}}>
+            Stack
+          </div>
+          <div style={{display:'flex', flexWrap:'wrap', gap:8}}>
+            {TECH.map(t => (
+              <span key={t} style={s.tag}>{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── PROJECTS PAGE ───────────────────────────────────────────────────────────
+function ProjectsPage() {
+  const [expanded, setExpanded] = useState(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 60); return () => clearTimeout(t); }, []);
+
+  return (
+    <div style={{minHeight:'100vh', paddingTop:56}}>
+      <div style={{...s.container, padding:'64px 32px 96px',
+        opacity:visible?1:0, transform:visible?'none':'translateY(12px)',
+        transition:'opacity 0.5s ease, transform 0.5s ease'
+      }}>
+        {/* Header */}
+        <div style={{marginBottom:64}}>
+          <div style={{fontSize:11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--accent)', marginBottom:12, fontWeight:500}}>
+            Work
+          </div>
+          <h1 style={{fontSize:'clamp(36px,6vw,72px)', fontWeight:700, letterSpacing:'-0.04em', lineHeight:1}}>
+            Projects.
+          </h1>
+        </div>
+
+        {/* Project list */}
+        <div style={{display:'flex', flexDirection:'column', gap:0}}>
+          {PROJECTS.map((proj, i) => {
+            const isOpen = expanded === i;
+            return (
+              <div key={i} style={{borderTop:'1px solid var(--border)', paddingTop:32, paddingBottom:32}}>
+                {/* Top row */}
+                <div
+                  onClick={() => setExpanded(isOpen ? null : i)}
+                  style={{display:'grid', gridTemplateColumns:'60px 1fr auto', gap:24, alignItems:'start', cursor:'pointer'}}
+                >
+                  <div style={{fontSize:11, color:'var(--muted)', letterSpacing:'0.1em', paddingTop:4}}>{proj.num}</div>
+                  <div>
+                    <div style={{display:'flex', flexWrap:'wrap', alignItems:'baseline', gap:12, marginBottom:6}}>
+                      <h2 style={{fontSize:'clamp(22px,3.5vw,38px)', fontWeight:700, letterSpacing:'-0.03em'}}>
+                        {proj.title}
+                      </h2>
+                      <span style={{fontSize:13, color:'var(--muted)', fontWeight:300, fontStyle:'italic'}}>{proj.subtitle}</span>
+                      {proj.award && <span style={{...s.tag, color:'var(--accent)', borderColor:'var(--accent)', fontSize:10}}>{proj.award}</span>}
+                    </div>
+                    <div style={{display:'flex', flexWrap:'wrap', gap:6}}>
+                      {proj.tech.map(t => <span key={t} style={s.tag}>{t}</span>)}
+                    </div>
+                  </div>
+                  <div style={{display:'flex', flexDirection:'column', alignItems:'flex-end', gap:8, paddingTop:4}}>
+                    {proj.period && <span style={{fontSize:11, color:'var(--muted)', letterSpacing:'0.04em', whiteSpace:'nowrap'}}>{proj.period}</span>}
+                    <span style={{fontSize:11, color:'var(--muted)', letterSpacing:'0.04em'}}>{proj.category}</span>
+                    <span style={{fontSize:18, color:'var(--muted)', transform: isOpen ? 'rotate(45deg)' : 'none', transition:'transform 0.2s', display:'inline-block', lineHeight:1}}>+</span>
+                  </div>
+                </div>
+
+                {/* Expanded content */}
+                <div style={{
+                  overflow:'hidden',
+                  maxHeight: isOpen ? 9000 : 0,
+                  opacity: isOpen ? 1 : 0,
+                  transition:'max-height 0.45s ease, opacity 0.3s ease',
+                }}>
+                  <div style={{paddingTop:32, display:'grid', gridTemplateColumns:'60px 1fr', gap:24}}>
+                    <div/>
+                    <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:48, alignItems:'start'}}>
+                      {/* Left: image */}
+                      <div>
+                        <Carousel images={proj.images}/>
+                      </div>
+                      {/* Right: description */}
+                      <div>
+                        <p style={{fontSize:14, color:'var(--muted)', lineHeight:1.8, marginBottom:20, fontWeight:300}}>
+                          {proj.description}
+                        </p>
+                        <ul style={{listStyle:'none', padding:0, marginBottom:28}}>
+                          {proj.bullets.map((b,bi) => (
+                            <li key={bi} style={{fontSize:13, color:'var(--muted)', lineHeight:1.7, paddingLeft:0, display:'flex', gap:10, alignItems:'flex-start'}}>
+                              <span style={{color:'var(--accent)', flexShrink:0, marginTop:2}}>—</span>
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div style={{display:'flex', flexWrap:'wrap', gap:10}}>
+                          {proj.demo && (
+                            <a href={proj.demo} target="_blank" rel="noopener noreferrer" style={s.btn('solid')}>
+                              <IconExternal size={14}/> Live Demo
+                            </a>
+                          )}
+                          {proj.github && (
+                            <a href={proj.github} target="_blank" rel="noopener noreferrer" style={s.btn('outline')}>
+                              <IconGithub size={14}/> View Code
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          <div style={{borderTop:'1px solid var(--border)'}}/>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── CONTACT PAGE ────────────────────────────────────────────────────────────
+function ContactPage() {
+  const [fields, setFields] = useState({name:'',email:'',subject:'',message:''});
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 60); return () => clearTimeout(t); }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    const {name,email,subject,message} = fields;
+    const link = `mailto:benlwalderman@gmail.com?subject=${encodeURIComponent(subject+' - From '+name)}&body=${encodeURIComponent('From: '+name+' ('+email+')\n\nMessage:\n'+message)}`;
+    window.location.href = link;
+    setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 400);
+  };
+
+  const update = (k) => (e) => setFields(f => ({...f, [k]:e.target.value}));
+
+  const inputStyle = {
+    width:'100%', padding:'10px 14px', fontSize:13, fontFamily:'inherit',
+    background:'var(--muted-bg)', border:'1px solid var(--border)',
+    borderRadius:6, color:'var(--fg)', outline:'none',
+    transition:'border-color 0.15s',
+  };
+
+  const labelStyle = {
+    fontSize:11, letterSpacing:'0.1em', textTransform:'uppercase',
+    color:'var(--muted)', display:'block', marginBottom:6
+  };
+
+  if (submitted) {
+    return (
+      <div style={{minHeight:'100vh', paddingTop:56, display:'flex', alignItems:'center', justifyContent:'center'}}>
+        <div style={{textAlign:'center', padding:32}}>
+          <div style={{
+            width:64, height:64, border:'1px solid var(--accent)',
+            borderRadius:'50%', display:'flex', alignItems:'center',
+            justifyContent:'center', margin:'0 auto 24px',
+            color:'var(--accent)'
+          }}>
+            <IconCheck/>
+          </div>
+          <h2 style={{fontSize:28, fontWeight:700, marginBottom:12, letterSpacing:'-0.03em'}}>Message sent.</h2>
+          <p style={{color:'var(--muted)', fontSize:14, marginBottom:24, lineHeight:1.7}}>
+            Your email client should have opened. If not, reach me at{' '}
+            <a href="mailto:benlwalderman@gmail.com" style={{color:'var(--accent)', textDecoration:'none'}}>benlwalderman@gmail.com</a>
+          </p>
+          <button onClick={() => setSubmitted(false)} style={s.btn('outline')}>Send another</button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{minHeight:'100vh', paddingTop:56}}>
+      <div style={{...s.container, padding:'64px 32px 96px',
+        opacity:visible?1:0, transform:visible?'none':'translateY(12px)',
+        transition:'opacity 0.5s ease, transform 0.5s ease'
+      }}>
+        <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:96, alignItems:'start', maxWidth:1000}}>
+          {/* Left */}
+          <div>
+            <div style={{fontSize:11, letterSpacing:'0.18em', textTransform:'uppercase', color:'var(--accent)', marginBottom:12, fontWeight:500}}>
+              Contact
+            </div>
+            <h1 style={{fontSize:'clamp(36px,6vw,72px)', fontWeight:700, letterSpacing:'-0.04em', lineHeight:1, marginBottom:24}}>
+              Let's talk.
+            </h1>
+            <p style={{fontSize:14, color:'var(--muted)', lineHeight:1.8, maxWidth:360, fontWeight:300}}>
+              I'm open to new opportunities, collaborations, and interesting conversations. Drop me a message and I'll get back to you.
+            </p>
+            <div style={{marginTop:40, display:'flex', flexDirection:'column', gap:16}}>
+              {[
+                {label:'Email', val:'benlwalderman@gmail.com', href:'mailto:benlwalderman@gmail.com'},
+                {label:'GitHub', val:'github.com/benwal737', href:'https://github.com/benwal737'},
+                {label:'LinkedIn', val:'linkedin.com/in/benwalderman', href:'https://linkedin.com/in/benwalderman'},
+              ].map(({label,val,href}) => (
+                <div key={label}>
+                  <div style={{fontSize:10, letterSpacing:'0.14em', textTransform:'uppercase', color:'var(--muted)', marginBottom:3}}>{label}</div>
+                  <a href={href} target="_blank" rel="noopener noreferrer" style={{fontSize:13, color:'var(--fg)', textDecoration:'none', transition:'color 0.15s'}}
+                    onMouseEnter={e => e.currentTarget.style.color='var(--accent)'}
+                    onMouseLeave={e => e.currentTarget.style.color='var(--fg)'}
+                  >{val}</a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: form */}
+          <form onSubmit={handleSubmit} style={{display:'flex', flexDirection:'column', gap:20}}>
+            <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:16}}>
+              <div>
+                <label style={labelStyle}>Name</label>
+                <input required style={inputStyle} placeholder="Your name" value={fields.name} onChange={update('name')}
+                  onFocus={e => e.target.style.borderColor='var(--accent)'}
+                  onBlur={e => e.target.style.borderColor='var(--border)'}
+                />
+              </div>
+              <div>
+                <label style={labelStyle}>Email</label>
+                <input required type="email" style={inputStyle} placeholder="your@email.com" value={fields.email} onChange={update('email')}
+                  onFocus={e => e.target.style.borderColor='var(--accent)'}
+                  onBlur={e => e.target.style.borderColor='var(--border)'}
+                />
+              </div>
+            </div>
+            <div>
+              <label style={labelStyle}>Subject</label>
+              <input required style={inputStyle} placeholder="What's this about?" value={fields.subject} onChange={update('subject')}
+                onFocus={e => e.target.style.borderColor='var(--accent)'}
+                onBlur={e => e.target.style.borderColor='var(--border)'}
+              />
+            </div>
+            <div>
+              <label style={labelStyle}>Message</label>
+              <textarea required rows={6} style={{...inputStyle, resize:'vertical'}} placeholder="Your message..." value={fields.message} onChange={update('message')}
+                onFocus={e => e.target.style.borderColor='var(--accent)'}
+                onBlur={e => e.target.style.borderColor='var(--border)'}
+              />
+            </div>
+            <button type="submit" disabled={submitting} style={{...s.btn('solid'), justifyContent:'center', opacity:submitting?0.7:1}}>
+              {submitting ? 'Opening email client…' : <><IconSend size={14}/> Send message</>}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── ROOT ─────────────────────────────────────────────────────────────────────
+function App() {
+  const [page, setPage] = useState(() => localStorage.getItem('bw_page') || 'home');
+  const [dark, setDark] = useState(() => localStorage.getItem('bw_dark') === 'true');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    localStorage.setItem('bw_dark', dark);
+  }, [dark]);
+
+  useEffect(() => {
+    localStorage.setItem('bw_page', page);
+    window.scrollTo(0, 0);
+  }, [page]);
+
+  const toggleDark = () => setDark(d => !d);
+
+  return (
+    <>
+      <Header page={page} setPage={setPage} dark={dark} toggleDark={toggleDark}/>
+      {page === 'home' && <HomePage setPage={setPage}/>}
+      {page === 'projects' && <ProjectsPage/>}
+      {page === 'contact' && <ContactPage/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

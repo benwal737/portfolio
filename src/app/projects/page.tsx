@@ -1,347 +1,296 @@
-import { Badge } from "@/components/ui/badge";
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import Carousel from "@/components/Carousel";
-import FadeContent from "@/components/FadeContent";
 import { FaGithub } from "react-icons/fa";
+import { useState, useEffect } from "react";
+
+const projects = [
+  {
+    num: "01",
+    title: "SlugTrail",
+    subtitle: "Parking Solutions Platform",
+    period: "Apr – Jun 2025",
+    category: "Full Stack",
+    award: "1st place, UCSC capstone",
+    description:
+      "Microservices-based parking management system with 9 GraphQL services, each with dedicated PostgreSQL databases. Includes role-specific applications for drivers, enforcement officers, and administrators.",
+    bullets: [
+      "Permit management and vehicle registration",
+      "Automated license plate recognition (OCR)",
+      "Ticket processing and Stripe payments",
+      "Zone-based pricing management",
+      "9 GraphQL microservices with dedicated PostgreSQL DBs",
+      "CI/CD pipelines with Docker and GitLab",
+      "Deployed to Oracle Cloud with nginx, 99% test coverage",
+    ],
+    images: [
+      { src: "/landing.png", alt: "Landing", id: 1 },
+      { src: "/admin.png", alt: "Admin", id: 2 },
+      { src: "/action.png", alt: "Action", id: 3 },
+      { src: "/assistant.png", alt: "Assistant", id: 4 },
+    ],
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "GraphQL",
+      "Docker",
+      "Oracle Cloud",
+      "Next.js",
+      "React",
+      "Stripe",
+    ],
+    demo: "https://slugtrail.link",
+    github: null,
+  },
+  {
+    num: "02",
+    title: "Rep Radar",
+    subtitle: "Workout Tracking Platform",
+    period: "",
+    category: "Web App",
+    award: null,
+    description:
+      "Fitness tracking app with customizable workout templates, live set logging, and progress analytics.",
+    bullets: [
+      "Live workout sessions with on-the-fly weight/rep adjustments",
+      "Smart rest timer with haptic feedback and quick presets",
+      "Reusable workout templates with exercise blocks",
+      "Progress dashboard with streaks and workout history",
+      "PostgreSQL database with Prisma ORM",
+      "Clerk authentication with webhook-based user onboarding",
+    ],
+    images: [
+      { src: "/rep-radar-landing.png", alt: "Landing", id: 1 },
+      { src: "/rep-radar-workout.png", alt: "Workout", id: 2 },
+      { src: "/rep-radar-progress.png", alt: "Progress", id: 3 },
+    ],
+    technologies: [
+      "TypeScript",
+      "PostgreSQL",
+      "Clerk",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+    ],
+    demo: "https://rep-radar-jet.vercel.app/",
+    github: "https://github.com/benwal737/rep-radar",
+  },
+  {
+    num: "03",
+    title: "Werewolf",
+    subtitle: "Multiplayer Web Game",
+    period: "Jun – Aug 2025",
+    category: "Web App",
+    award: null,
+    description:
+      "Browser-based social deduction game with real-time multiplayer gameplay and role-driven mechanics.",
+    bullets: [
+      "Real-time multiplayer with synchronized game state",
+      "Dynamic UI that adapts to player roles and game phases",
+      "Live game chat and player actions",
+      "Socket.IO WebSocket backend managing 20+ concurrent connections",
+      "Real-time state synchronization across all players",
+    ],
+    images: [
+      { src: "/werewolf-home.png", alt: "Home", id: 1 },
+      { src: "/lobby.png", alt: "Lobby", id: 2 },
+    ],
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "Socket.IO",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+    ],
+    demo: "https://playwerewolf.online",
+    github: "https://github.com/benwal737/werewolf",
+  },
+];
 
 export default function Projects() {
-  const projects = [
-    {
-      title: "SlugTrail",
-      subtitle: "Parking Solutions Platform",
-      description: (
-        <>
-          <p className="mb-3">
-            First place winner in UCSC&apos;s capstone competition. Microservices-based parking management system with 9 GraphQL services, each with dedicated PostgreSQL databases. Includes role-specific applications for drivers, enforcement officers, and administrators.
-          </p>
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const [visible, setVisible] = useState(false);
 
-          <p className="font-semibold text-sm mb-1.5">Key Features:</p>
-          <ul className="list-disc pl-5 space-y-0.5 mb-3 text-sm">
-            <li>Permit management and vehicle registration</li>
-            <li>Automated license plate recognition (OCR)</li>
-            <li>Ticket processing and Stripe payments</li>
-            <li>Zone-based pricing management</li>
-          </ul>
-
-          <p className="font-semibold text-sm mb-1.5">Architecture:</p>
-          <ul className="list-disc pl-5 space-y-0.5 text-sm">
-            <li>9 GraphQL microservices with dedicated PostgreSQL databases</li>
-            <li>CI/CD pipelines with Docker and GitLab</li>
-            <li>Deployed to Oracle Cloud Infrastructure with nginx</li>
-            <li>99% test coverage with automated testing</li>
-          </ul>
-        </>
-      ),
-      images: [
-        { src: "/landing.png", alt: "Landing", id: 1 },
-        { src: "/admin.png", alt: "Admin", id: 2 },
-        { src: "/action.png", alt: "Action", id: 3 },
-        { src: "/assistant.png", alt: "Assistant", id: 4 },
-      ],
-      technologies: [
-        "TypeScript",
-        "Node.js",
-        "PostgreSQL",
-        "GraphQL",
-        "Docker",
-        "Oracle Cloud",
-        "Next.js",
-        "React",
-        "Stripe",
-      ],
-      demo: "https://slugtrail.link",
-      category: "Full Stack",
-      period: "April - June 2025",
-      openSource: false,
-    },
-    {
-      title: "Rep Radar",
-      subtitle: "Workout Tracking Platform",
-      description: (
-        <>
-          <p className="mb-3">
-            Fitness tracking app with customizable workout templates, live set logging, and progress analytics.
-          </p>
-
-          <p className="font-semibold text-sm mb-1.5">Key Features:</p>
-          <ul className="list-disc pl-5 space-y-0.5 mb-3 text-sm">
-            <li>Live workout sessions with on-the-fly weight/rep adjustments</li>
-            <li>Smart rest timer with haptic feedback and quick presets</li>
-            <li>Reusable workout templates with exercise blocks</li>
-            <li>Progress dashboard with streaks and workout history</li>
-          </ul>
-
-          <p className="font-semibold text-sm mb-1.5">Technical Stack:</p>
-          <ul className="list-disc pl-5 space-y-0.5 text-sm">
-            <li>PostgreSQL database with Prisma ORM for schema design</li>
-            <li>Clerk authentication with webhook-based user onboarding</li>
-            <li>Built with Next.js and TypeScript</li>
-          </ul>
-        </>
-      ),
-      images: [
-        { src: "/rep-radar-landing.png", alt: "Landing", id: 1 },
-        { src: "/rep-radar-workout.png", alt: "Workout", id: 2 },
-        { src: "/rep-radar-progress.png", alt: "Progress", id: 3 },
-      ],
-      technologies: [
-        "TypeScript",
-        "PostgreSQL",
-        "Clerk",
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-      ],
-      github: "https://github.com/benwal737/rep-radar",
-      demo: "https://rep-radar-jet.vercel.app/",
-      category: "Web App",
-      period: "",
-      openSource: true,
-    },
-    {
-      title: "Werewolf",
-      subtitle: "Multiplayer Web Game",
-      description: (
-        <>
-          <p className="mb-3">
-            Browser-based social deduction game with real-time multiplayer gameplay and role-driven mechanics.
-          </p>
-
-          <p className="font-semibold text-sm mb-1.5">Key Features:</p>
-          <ul className="list-disc pl-5 space-y-0.5 mb-3 text-sm">
-            <li>Real-time multiplayer with synchronized game state</li>
-            <li>Dynamic UI that adapts to player roles and game phases</li>
-            <li>Live game chat and player actions</li>
-            <li>Responsive design with conditional rendering</li>
-          </ul>
-
-          <p className="font-semibold text-sm mb-1.5">Technical Stack:</p>
-          <ul className="list-disc pl-5 space-y-0.5 text-sm">
-            <li>Socket.IO WebSocket backend managing 20+ concurrent connections</li>
-            <li>Real-time state synchronization across all players</li>
-            <li>Built with Next.js and TypeScript</li>
-          </ul>
-        </>
-      ),
-      images: [
-        { src: "/werewolf-home.png", alt: "Home", id: 1 },
-        { src: "/lobby.png", alt: "Lobby", id: 2 },
-      ],
-      technologies: [
-        "TypeScript",
-        "Node.js",
-        "Socket.IO",
-        "Next.js",
-        "React",
-        "Tailwind CSS",
-      ],
-      github: "https://github.com/benwal737/werewolf",
-      demo: "https://playwerewolf.online",
-      category: "Web App",
-      period: "June - August 2025",
-      openSource: true,
-    },
-  ];
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(true), 60);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] py-8 md:py-12">
-      <main className="container mx-auto px-4 md:px-5 lg:px-20">
-        {/* Header Section */}
-        <section className="text-center mb-12 md:mb-16">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4">
-            My Projects
+    <div className="min-h-[calc(100vh-56px)] pt-0">
+      <div
+        className={`max-w-[1200px] mx-auto px-8 py-16 pb-24 transition-all duration-500 ease-out ${
+          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+        }`}
+      >
+        {/* Header */}
+        <div className="mb-16">
+          <div className="text-[11px] tracking-[0.18em] uppercase text-primary font-medium mb-3">
+            Work
+          </div>
+          <h1
+            className="font-bold tracking-[-0.04em] leading-none"
+            style={{ fontSize: "clamp(36px, 6vw, 72px)" }}
+          >
+            Projects.
           </h1>
-          <p className="text-base md:text-xl text-muted-foreground mx-auto px-4 md:px-0 max-w-2xl">
-            Here are some of the projects I&apos;ve built using various technologies
-            and frameworks
-          </p>
-        </section>
+        </div>
 
-        {/* Projects List */}
-        <section className="space-y-12 md:space-y-16 mx-auto max-w-6xl">
-          {projects.map((project, index) => (
-            <div key={index}>
-              {/* Mobile Layout */}
-              <FadeContent
-                blur={true}
-                duration={1000}
-                easing="ease-out"
-                initialOpacity={0}
-                threshold={0.1}
+        {/* Project List */}
+        <div className="flex flex-col">
+          {projects.map((project, index) => {
+            const isOpen = expanded === index;
+            return (
+              <div
+                key={index}
+                className="border-t border-border py-8"
               >
-                <div className="block lg:hidden space-y-4 md:space-y-6">
-                  {/* Title */}
-                  <h2 className="text-xl md:text-2xl font-bold leading-tight px-2">
-                    {project.title}
-                  </h2>
-                  <h3 className="text-md font-semibold leading-tight px-2">
-                    {project.subtitle}
-                  </h3>
-
-                  {/* Carousel */}
-                  <div className="w-full">
-                    <Carousel
-                      items={project.images}
-                      baseWidth={500}
-                      autoplay={false}
-                      autoplayDelay={5000}
-                      pauseOnHover={true}
-                      loop={true}
-                    />
-                  </div>
-
-                  {/* Content */}
-                  <div className="space-y-4 px-2">
-                    <div className="text-muted-foreground text-sm leading-relaxed">
-                      {project.description}
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                        Technologies
-                      </h3>
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.technologies.map((tech, techIndex) => (
-                          <Badge
-                            key={techIndex}
-                            variant="outline"
-                            className="text-xs px-2 py-1"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex flex-col gap-3 pt-2">
-                      {project.demo && (
-                        <Button asChild className="px-4 w-full">
-                          <Link
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Live Demo
-                          </Link>
-                        </Button>
-                      )}
-                      {project.openSource && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          className="px-4 w-full"
-                        >
-                          <Link
-                            href={project.github || ""}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <FaGithub className="w-4 h-4 " />
-                            View Code
-                          </Link>
-                        </Button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </FadeContent>
-
-              {/* Desktop Layout */}
-              <FadeContent
-                blur={true}
-                duration={1000}
-                easing="ease-out"
-                initialOpacity={0}
-                threshold={0.1}
-              >
+                {/* Collapsed Row */}
                 <div
-                  className={`hidden lg:flex ${
-                    index % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"
-                  } gap-12 items-start`}
+                  onClick={() => setExpanded(isOpen ? null : index)}
+                  className="grid grid-cols-[60px_1fr_auto] gap-6 items-start cursor-pointer"
                 >
-                  {/* Image Section */}
-                  <div className="w-full lg:w-1/2 flex-shrink-0">
-                    <Carousel
-                      items={project.images}
-                      baseWidth={500}
-                      autoplay={false}
-                      autoplayDelay={5000}
-                      pauseOnHover={true}
-                      loop={true}
-                    />
+                  {/* Number */}
+                  <div className="text-[11px] text-muted-foreground tracking-[0.1em] pt-1">
+                    {project.num}
                   </div>
 
-                  {/* Content Section */}
-                  <div className="w-full lg:w-1/2 space-y-6">
-                    <div className="space-y-3">
-                      <h2 className="text-3xl font-bold leading-tight">
+                  {/* Title + Tech */}
+                  <div>
+                    <div className="flex flex-wrap items-baseline gap-3 mb-1.5">
+                      <h2
+                        className="font-bold tracking-[-0.03em]"
+                        style={{ fontSize: "clamp(22px, 3.5vw, 38px)" }}
+                      >
                         {project.title}
                       </h2>
-                      <h3 className="text-xl font-semibold leading-tight">
+                      <span className="text-[13px] text-muted-foreground font-light italic">
                         {project.subtitle}
-                      </h3>
-                      <div className="text-muted-foreground text-base leading-relaxed">
-                        {project.description}
-                      </div>
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="space-y-3">
-                      <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
-                        Technologies
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {project.technologies.map((tech, techIndex) => (
-                          <Badge
-                            key={techIndex}
-                            variant="outline"
-                            className="text-xs px-3 py-1"
-                          >
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Links */}
-                    <div className="flex gap-4 pt-2">
-                      {project.demo && (
-                        <Button asChild className="px-6">
-                          <Link
-                            href={project.demo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                            Live Demo
-                          </Link>
-                        </Button>
+                      </span>
+                      {project.award && (
+                        <span className="text-[10px] px-2.5 py-0.5 border border-primary rounded-full text-primary tracking-[0.04em]">
+                          {project.award}
+                        </span>
                       )}
-                      {project.openSource && (
-                        <Button asChild variant="outline" className="px-6">
-                          <Link
-                            href={project.github || ""}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <FaGithub className="w-4 h-4 " />
-                            View Code
-                          </Link>
-                        </Button>
-                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] px-2.5 py-0.5 border border-border rounded-full text-muted-foreground tracking-[0.04em]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Right side info */}
+                  <div className="flex flex-col items-end gap-2 pt-1">
+                    {project.period && (
+                      <span className="text-[11px] text-muted-foreground tracking-[0.04em] whitespace-nowrap">
+                        {project.period}
+                      </span>
+                    )}
+                    <span className="text-[11px] text-muted-foreground tracking-[0.04em]">
+                      {project.category}
+                    </span>
+                    <span
+                      className={`text-lg text-muted-foreground leading-none transition-transform duration-200 ${
+                        isOpen ? "rotate-45" : ""
+                      }`}
+                    >
+                      +
+                    </span>
+                  </div>
+                </div>
+
+                {/* Expanded Content */}
+                <div
+                  className={`overflow-hidden transition-all duration-[450ms] ease-out ${
+                    isOpen ? "max-h-[9000px] opacity-100" : "max-h-0 opacity-0"
+                  }`}
+                >
+                  <div className="pt-8 grid grid-cols-[60px_1fr] gap-6">
+                    <div />
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                      {/* Carousel */}
+                      <div>
+                        <Carousel
+                          items={project.images}
+                          baseWidth={600}
+                          autoplay={false}
+                          loop={true}
+                        />
+                      </div>
+
+                      {/* Description */}
+                      <div>
+                        <p className="text-sm text-muted-foreground leading-[1.8] font-light mb-5">
+                          {project.description}
+                        </p>
+                        <ul className="list-none p-0 mb-7 space-y-1.5">
+                          {project.bullets.map((bullet, bi) => (
+                            <li
+                              key={bi}
+                              className="text-[13px] text-muted-foreground leading-[1.7] flex gap-2.5 items-start"
+                            >
+                              <span className="text-primary shrink-0 mt-0.5">
+                                —
+                              </span>
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="flex flex-wrap gap-2.5">
+                          {project.demo && (
+                            <Button
+                              asChild
+                              className="px-5 py-2 h-auto text-xs tracking-[0.05em] rounded-md"
+                            >
+                              <Link
+                                href={project.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                                Live Demo
+                              </Link>
+                            </Button>
+                          )}
+                          {project.github && (
+                            <Button
+                              asChild
+                              variant="outline"
+                              className="px-5 py-2 h-auto text-xs tracking-[0.05em] rounded-md"
+                            >
+                              <Link
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <FaGithub className="w-3.5 h-3.5" />
+                                View Code
+                              </Link>
+                            </Button>
+                          )}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </FadeContent>
-            </div>
-          ))}
-        </section>
-      </main>
+              </div>
+            );
+          })}
+          {/* Closing border */}
+          <div className="border-t border-border" />
+        </div>
+      </div>
     </div>
   );
 }

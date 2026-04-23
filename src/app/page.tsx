@@ -1,154 +1,123 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Mail } from "lucide-react";
-import { FaGithub, FaReact, FaNodeJs, FaDocker } from "react-icons/fa";
-import { RiNextjsFill } from "react-icons/ri";
-import {
-  SiTypescript,
-  SiPostgresql,
-  SiGraphql,
-  SiGit,
-  SiLinkedin,
-} from "react-icons/si";
+import { FaGithub } from "react-icons/fa";
+import { SiLinkedin } from "react-icons/si";
 import Link from "next/link";
-import SplitText from "@/components/SplitText";
+import { useEffect, useState } from "react";
+
+const TECH = [
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "Docker",
+  "GraphQL",
+  "React",
+  "Next.js",
+  "Git",
+];
 
 export default function Home() {
-  const technologies = [
-    { name: "TypeScript", icon: <SiTypescript className="text-[#3178C6]" /> },
-    { name: "Node.js", icon: <FaNodeJs className="text-[#339933]" /> },
-    { name: "PostgreSQL", icon: <SiPostgresql className="text-[#4169E1]" /> },
-    { name: "Docker", icon: <FaDocker className="text-[#2496ED]" /> },
-    { name: "GraphQL", icon: <SiGraphql className="text-[#E10098]" /> },
-    { name: "React", icon: <FaReact className="text-[#61DAFB]" /> },
-    {
-      name: "Next.js",
-      icon: <RiNextjsFill className="text-black dark:text-white" />,
-    },
-    { name: "Git", icon: <SiGit className="text-[#F05032]" /> },
-  ];
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(true), 80);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex flex-col overflow-auto">
-      <main className="container mx-auto px-5 md:px-20 py-8 flex-1 flex flex-col justify-center">
-        <div className="space-y-24">
-          <section className="text-center">
-            <div className="space-y-6">
-              <div className="hidden md:block">
-                <SplitText
-                  text={`Hi, I'm Ben Walderman`}
-                  className="text-4xl md:text-6xl font-bold tracking-tight"
-                  delay={100}
-                  duration={0.6}
-                  ease="power3.out"
-                  splitType="chars"
-                  from={{ opacity: 0, y: 40 }}
-                  to={{ opacity: 1, y: 0 }}
-                  threshold={0.1}
-                  rootMargin="-100px"
-                  textAlign="center"
-                />
-              </div>
-
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight block md:hidden">
-                Hi, I&apos;m{" "}
-                <span className="whitespace-nowrap">Ben Walderman</span>
-              </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Software engineer building scalable backend systems and full-stack applications
-              </p>
-              <div className="flex flex-wrap justify-center gap-3 pt-2">
-                <Link href="/contact">
-                  <Button size="lg" className="px-6 py-3 font-medium">
-                    Get in Touch
-                  </Button>
-                </Link>
-                <Link href="/projects">
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    className="px-6 py-3 font-medium"
-                  >
-                    View My Work
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Contact Links */}
-              <div className="flex justify-center gap-4 border-t border-muted/20">
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="sm"
-                  className="h-12 w-12 rounded-full hover:bg-primary/10 transition-colors duration-300"
-                >
-                  <Link
-                    href="mailto:benlwalderman@gmail.com"
-                    className="flex items-center justify-center"
-                  >
-                    <Mail className="w-5 h-5" />
-                    <span className="sr-only">Email</span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="sm"
-                  className="h-12 w-12 rounded-full hover:bg-primary/10 transition-colors duration-300"
-                >
-                  <Link
-                    href="https://linkedin.com/in/benwalderman"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center"
-                  >
-                    <SiLinkedin className="w-5 h-5" />
-                    <span className="sr-only">LinkedIn</span>
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="ghost"
-                  size="sm"
-                  className="h-12 w-12 rounded-full hover:bg-primary/10 transition-colors duration-300"
-                >
-                  <Link
-                    href="https://github.com/benwal737"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center"
-                  >
-                    <FaGithub className="w-5 h-5" />
-                    <span className="sr-only">GitHub</span>
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </section>
-
-          <section>
-            <div className="text-center space-y-8">
-              <p className="text-muted-foreground text-base md:text-lg">
-                Here are some of the tools and technologies I enjoy working with
-              </p>
-              <div className="grid grid-cols-4 md:grid-cols-8 gap-4 md:gap-6 max-w-4xl mx-auto">
-                {technologies.map((tech, index) => (
-                  <div
-                    key={index}
-                    className="flex flex-col items-center group cursor-default"
-                  >
-                    <div className="text-3xl md:text-4xl mb-2 md:mb-3 p-3 md:p-4 bg-card border rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group-hover:scale-105 group-hover:border-primary/20">
-                      {tech.icon}
-                    </div>
-                    <span className="text-xs md:text-sm font-medium text-center leading-tight">
-                      {tech.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+    <div className="min-h-[calc(100vh-56px)] flex flex-col">
+      <div
+        className={`flex-1 flex flex-col justify-center max-w-[1200px] mx-auto w-full px-8 py-[72px] pb-12 transition-all duration-[600ms] ease-out ${
+          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+        }`}
+      >
+        {/* Overline */}
+        <div className="text-[11px] tracking-[0.18em] uppercase text-primary font-medium mb-7">
+          Software Engineer
         </div>
-      </main>
+
+        {/* Name */}
+        <h1
+          className="font-bold leading-[0.92] tracking-[-0.04em] mb-9"
+          style={{ fontSize: "clamp(52px, 10vw, 120px)" }}
+        >
+          Ben
+          <br />
+          <span className="text-primary">Wald</span>erman
+          <span className="text-primary">.</span>
+        </h1>
+
+        {/* Tagline */}
+        <p
+          className="text-muted-foreground max-w-[520px] leading-[1.65] font-light italic mb-11"
+          style={{ fontSize: "clamp(14px, 2vw, 18px)" }}
+        >
+          Building scalable backend systems and full-stack applications.
+        </p>
+
+        {/* CTA Row */}
+        <div className="flex flex-wrap gap-3 items-center mb-14">
+          <Link href="/projects">
+            <Button className="px-5 py-2 h-auto text-xs tracking-[0.05em] rounded-md">
+              View my work →
+            </Button>
+          </Link>
+          <Link href="/contact">
+            <Button
+              variant="outline"
+              className="px-5 py-2 h-auto text-xs tracking-[0.05em] rounded-md"
+            >
+              Get in touch
+            </Button>
+          </Link>
+          <div className="flex gap-2 ml-2">
+            <a
+              href="mailto:benlwalderman@gmail.com"
+              className="flex items-center justify-center w-9 h-9 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+              title="Email"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+            <a
+              href="https://linkedin.com/in/benwalderman"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-9 h-9 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+              title="LinkedIn"
+            >
+              <SiLinkedin className="w-4 h-4" />
+            </a>
+            <a
+              href="https://github.com/benwal737"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center w-9 h-9 border border-border rounded-md text-muted-foreground hover:text-foreground hover:border-foreground transition-colors"
+              title="GitHub"
+            >
+              <FaGithub className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Stack Section */}
+        <div className="border-t border-border pt-8">
+          <div className="text-[10px] tracking-[0.16em] uppercase text-muted-foreground mb-4">
+            Stack
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {TECH.map((tech) => (
+              <span
+                key={tech}
+                className="text-[11px] px-2.5 py-0.5 border border-border rounded-full text-muted-foreground tracking-[0.04em]"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
